@@ -1,10 +1,9 @@
 import { NextRequest, NextResponse } from "next/server";
 
-export function middleware(request: NextRequest) {
+export async function middleware(request: NextRequest) {
   const session = request.cookies.get("__session")?.value;
   const { pathname } = request.nextUrl;
-
-  if (session && pathname === '/') {
+  if (session && (pathname === '/')) {
     return NextResponse.redirect(new URL('/dashboard', request.url));
   }
 
