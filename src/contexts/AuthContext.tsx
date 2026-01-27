@@ -3,7 +3,7 @@
 import { auth } from "@/lib/firebase/client";
 import { createUserWithEmailAndPassword, onIdTokenChanged, signInWithEmailAndPassword, signOut, User } from "firebase/auth";
 import { useRouter } from "next/navigation";
-import { createContext, useContext, useEffect, useRef, useState } from "react";
+import { createContext, useContext, useEffect, useState } from "react";
 import { loginAction, logoutAction } from "@/actions/auth";
 
 interface AuthContextType {
@@ -19,7 +19,7 @@ export default function AuthProvider({ children }: { children: React.ReactNode }
   const [user, setUser] = useState<User | null>(null);
   const router = useRouter();
 
-  /* 
+  /*
   If the use logs in: 
   1. Set the user in state
   2. Save the session cookie via the API route
