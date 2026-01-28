@@ -1,12 +1,8 @@
-'use client';
-
-import { useAuth } from "@/contexts/AuthContext";
-import { Button } from "@/components/ui/button";
-import { LogOut, User, Mail } from "lucide-react";
+import { User } from "lucide-react";
+import CreateButton from "./components/CreateButton";
+import LogoutButton from "./components/LogoutButton";
 
 export default function DashboardPage() {
-  const { user, logout } = useAuth();
-
   return (
     <div className="min-h-screen bg-linear-to-br from-zinc-50 via-white to-zinc-100 dark:from-zinc-950 dark:via-black dark:to-zinc-900">
       {/* Header */}
@@ -15,14 +11,10 @@ export default function DashboardPage() {
           <h1 className="text-2xl font-bold text-zinc-900 dark:text-zinc-50">
             Dashboard
           </h1>
-          <Button
-            onClick={logout}
-            variant="outline"
-            className="gap-2"
-          >
-            <LogOut className="h-4 w-4" />
-            Logout
-          </Button>
+          <div className="flex items-center gap-3">
+            <CreateButton />
+            <LogoutButton />
+          </div>
         </div>
       </header>
 
@@ -46,7 +38,7 @@ export default function DashboardPage() {
         </div>
 
         {/* Posts */}
-        
+
       </main>
     </div>
   );
