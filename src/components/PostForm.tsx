@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect } from 'react';
+import { useLayoutEffect } from 'react';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { postSchema, PostFormData } from '@/schemas/PostSchema';
@@ -36,17 +36,6 @@ export default function PostForm({
       ...initialData,
     },
   });
-
-  useEffect(() => {
-    if (initialData) {
-      form.reset({
-        title: '',
-        description: '',
-        images: [],
-        ...initialData,
-      });
-    }
-  }, [initialData, form]);
 
   const handleFormSubmit = async (data: PostFormData) => {
     await onSubmit(data);

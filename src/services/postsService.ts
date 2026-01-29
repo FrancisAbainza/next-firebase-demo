@@ -1,7 +1,7 @@
 "use server";
 
 import { adminDb } from "@/lib/firebase/server";
-import { PostImages, Post, PostFormDataWithoutImages } from "@/schemas/PostSchema";
+import { PostImages, Post, PostFormDataWithoutImages, PostFormData } from "@/schemas/PostSchema";
 import { FieldValue, Query } from "firebase-admin/firestore";
 
 const POSTS_COLLECTION = 'posts';
@@ -54,10 +54,35 @@ export async function getPosts(
     .limit(limit)
     .get();
 
-  const posts: Post[] = snapshot.docs.map((doc) => ({
-    id: doc.id,
-    ...doc.data(),
-  })) as Post[];
+  const posts: Post[] = snapshot.docs.map((doc) => {
+    const data = doc.data();
+    return {
+      id: doc.id,
+      title: data.title,
+      description: data.description,
+      images: data.images,
+      authorId: data.authorId,
+      authorName: data.authorName,
+      createdAt: data.createdAt?.toDate ? data.createdAt.toDate() : new Date(),
+      updatedAt: data.updatedAt?.toDate ? data.updatedAt.toDate() : new Date(),
+    } as Post;
+  });
 
   return posts;
+}
+
+export async function updatePost(
+  postId: string,
+  postData: PostFormData,
+) {
+  const docRef = adminDb.collection('posts').doc(postId);
+
+  await docRef.update({
+    ...postData,
+  });
+}
+
+export async function deletePost(postId: string) {
+  const docRef = adminDb.collection('posts').doc(postId);
+  await docRef.delete();
 }

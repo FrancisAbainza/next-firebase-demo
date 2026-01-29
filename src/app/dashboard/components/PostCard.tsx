@@ -1,6 +1,7 @@
 import { Post } from "@/schemas/PostSchema";
 import { Calendar, User } from "lucide-react";
 import Image from "next/image";
+import PostMenu from "./PostMenu";
 
 interface PostCardProps {
   post: Post;
@@ -44,9 +45,12 @@ export default function PostCard({ post }: PostCardProps) {
 
       {/* Content */}
       <div className="p-6">
-        <h3 className="text-xl font-semibold text-zinc-900 dark:text-zinc-50">
-          {post.title}
-        </h3>
+        <div className="flex items-start justify-between gap-4">
+          <h3 className="text-xl font-semibold text-zinc-900 dark:text-zinc-50">
+            {post.title}
+          </h3>
+          <PostMenu post={post} />
+        </div>
         <p className="mt-2 line-clamp-3 text-zinc-600 dark:text-zinc-400">
           {post.description}
         </p>

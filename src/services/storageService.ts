@@ -2,7 +2,7 @@
 
 import { storage } from "@/lib/firebase/client";
 import { PostImages } from "@/schemas/PostSchema";
-import { getDownloadURL, ref, uploadBytes } from "firebase/storage";
+import { deleteObject, getDownloadURL, ref, uploadBytes } from "firebase/storage";
 
 export const uploadMultiplePostImages = async (images: PostImages, collection: string, id: string) => {
   const uploadPromises = images.map(async (image) => {
@@ -33,3 +33,17 @@ export const uploadMultiplePostImages = async (images: PostImages, collection: s
   // Return uploaded images
   return uploadedImages;
 }
+
+
+export const deleteImagesByPath = async (images: PostImages) => {
+  const deletePromises = images.map((image) => {
+    // Basic guard: if no path, return a resolved promise
+    if (!image?.path) return Promise.resolve();
+
+    const imageRef = ref(storage, image.path);
+    return deleteObject(imageRef);
+  });
+
+  // Now the parent's try/catch will actually wait here
+  await Promise.all(deletePromises);
+};

@@ -16,11 +16,13 @@ import { PostFormData } from "@/schemas/PostSchema";
 import { createPost, updatePostImages } from "@/services/postsService";
 import { uploadMultiplePostImages } from "@/services/storageService";
 import { Plus } from "lucide-react";
+import { useRouter } from "next/navigation";
 import { useRef } from "react";
 import { toast } from "sonner";
 
 export default function CreateButton() {
   const closeRef = useRef<HTMLButtonElement>(null);
+  const router = useRouter();
   const { user } = useAuth();
 
   const handlePostSubmit = async (data: PostFormData) => {
@@ -47,6 +49,7 @@ export default function CreateButton() {
       toast.error('Failed to create post. Please try again.');
     }
 
+    router.refresh();
     closeRef.current?.click();
   };
 
