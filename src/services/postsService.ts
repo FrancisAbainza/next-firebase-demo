@@ -1,21 +1,19 @@
 "use server";
 
 import { adminDb } from "@/lib/firebase/server";
-import { PostFormData, PostImages } from "@/schemas/PostSchema";
-import { FieldValue } from "firebase-admin/firestore";
+import { PostImages, Post, PostFormDataWithoutImages } from "@/schemas/PostSchema";
+import { FieldValue, Query } from "firebase-admin/firestore";
 
 const POSTS_COLLECTION = 'posts';
 
 export async function createPost(
-  postData: PostFormData,
+  postDataWithoutImages: PostFormDataWithoutImages,
   authorId: string,
   authorName: string
 ) {
-  const { images, ...restData } = postData;
-
   // Add post data to Firestore
   const data = {
-    ...restData,
+    ...postDataWithoutImages,
     authorId,
     authorName,
     createdAt: FieldValue.serverTimestamp(),
@@ -33,4 +31,33 @@ export async function updatePostImages(postId: string, images: PostImages) {
   await postRef.update({
     images
   });
+}
+
+export async function getPosts(
+  page: number = 1,
+  limit: number = 10,
+  title?: string
+) {
+  const offset = (page - 1) * limit;
+
+  let query: Query = adminDb.collection(POSTS_COLLECTION);
+
+  if (title) {
+    query = query
+      .where('title', '>=', title)
+      .where('title', '<=', title + '\uf8ff');
+  }
+
+  const snapshot = await query
+    .orderBy('createdAt', 'desc')
+    .offset(offset)
+    .limit(limit)
+    .get();
+
+  const posts: Post[] = snapshot.docs.map((doc) => ({
+    id: doc.id,
+    ...doc.data(),
+  })) as Post[];
+
+  return posts;
 }

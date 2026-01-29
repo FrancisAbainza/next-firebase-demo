@@ -1,4 +1,3 @@
-import path from "path";
 import { z } from "zod";
 
 export const postSchema = z.object({
@@ -13,4 +12,13 @@ export const postSchema = z.object({
 });
 
 export type PostFormData = z.infer<typeof postSchema>;
+export type PostFormDataWithoutImages = Omit<PostFormData, 'images'>;
 export type PostImages = PostFormData['images'];
+
+export interface Post extends PostFormData {
+  id: string;
+  authorId: string;
+  authorName: string;
+  createdAt: Date;
+  updatedAt: Date;
+}

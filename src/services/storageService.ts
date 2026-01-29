@@ -1,3 +1,5 @@
+"use client";
+
 import { storage } from "@/lib/firebase/client";
 import { PostImages } from "@/schemas/PostSchema";
 import { getDownloadURL, ref, uploadBytes } from "firebase/storage";

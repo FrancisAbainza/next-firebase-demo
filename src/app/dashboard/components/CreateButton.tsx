@@ -31,15 +31,18 @@ export default function CreateButton() {
 
     try {
       const authorName = user.email?.split('@')[0] || 'Anonymous';
+      const {images, ...restData} = data;
 
       // Add post data to Firestore
-      const postId = await createPost(data, user.uid, authorName);
+      const postId = await createPost(restData, user.uid, authorName);
 
       // Upload images to Firebase Storage
-      const uploadedImages = await uploadMultiplePostImages(data.images, 'posts', postId);
+      const uploadedImages = await uploadMultiplePostImages(images, 'posts', postId);
 
       // Update post images metadata in Firestore
       await updatePostImages(postId, uploadedImages);
+
+      toast.success('Post created successfully!');
     } catch (error) {
       toast.error('Failed to create post. Please try again.');
     }
