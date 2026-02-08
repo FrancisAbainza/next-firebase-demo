@@ -6,12 +6,12 @@ import { XIcon } from "lucide-react";
 import { PostImages } from "@/schemas/PostSchema";
 
 
-type Props = {
+interface MultiImageUploaderProps {
   onImagesChange: (images: PostImages) => void;
   images: PostImages;
 }
 
-export default function MultiImageUploader({ onImagesChange, images }: Props) {
+export default function MultiImageUploader({ onImagesChange, images }: MultiImageUploaderProps) {
   const onDrop = useCallback((acceptedFiles: File[]) => {
     let newImages: PostImages = [];
     acceptedFiles.forEach(file => {
@@ -51,7 +51,7 @@ export default function MultiImageUploader({ onImagesChange, images }: Props) {
 
       <div>
         {images.map((image, index) => (
-          <div key={index} className="flex items-center gap-3 border-1 rounded-md shadow-xs overflow-hidden mt-3 pr-3">
+          <div key={index} className="flex items-center gap-3 border rounded-md shadow-xs overflow-hidden mt-3 pr-3">
             <div className="relative size-16">
               <Image
                 src={image.uri instanceof File ? URL.createObjectURL(image.uri) : image.uri}

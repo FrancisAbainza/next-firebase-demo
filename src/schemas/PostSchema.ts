@@ -9,6 +9,13 @@ export const postSchema = z.object({
     .string()
     .min(1, "Description is required")
     .max(500, "Description must be less than 500 characters"),
+  location: z.object({
+    coordinates: z.object({
+      lat: z.number(),
+      lng: z.number(),
+    }),
+    address: z.string(),
+  }),
   images: z.array(
     z.object({
       uri: z.union([z.instanceof(File), z.string()]),
@@ -20,6 +27,7 @@ export const postSchema = z.object({
 export type PostFormData = z.infer<typeof postSchema>;
 export type PostFormDataWithoutImages = Omit<PostFormData, 'images'>;
 export type PostImages = PostFormData['images'];
+export type PostLocation = PostFormData['location'];
 
 export interface Post extends PostFormData {
   id: string;

@@ -14,7 +14,8 @@ import {
   FormMessage,
 } from '@/components/ui/form';
 import { Input } from '@/components/ui/input';
-import MultiImageUploader from './multi-image-uploader';
+import MultiImageUploader from './MultiImageUploader';
+import LocationPicker from './LocationPicker';
 
 interface PostFormProps {
   onSubmit: (data: PostFormData) => void | Promise<void>;
@@ -99,6 +100,23 @@ export default function PostForm({
                   <MultiImageUploader
                     images={field.value || []}
                     onImagesChange={field.onChange}
+                  />
+                </FormControl>
+                <FormMessage />
+              </FormItem>
+            )}
+          />
+
+          <FormField
+            control={form.control}
+            name="location"
+            render={({ field }) => (
+              <FormItem>
+                <FormLabel>Location</FormLabel>
+                <FormControl>
+                  <LocationPicker
+                    location={field.value}
+                    onLocationChange={field.onChange}
                   />
                 </FormControl>
                 <FormMessage />
