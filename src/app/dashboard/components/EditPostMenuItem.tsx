@@ -51,6 +51,7 @@ export default function EditPostMenuItem({ post, onSubmit }: EditPostMenuItemPro
             title: post.title,
             description: post.description,
             images: post.images,
+            location: post.location,
           }}
           onSubmit={handleSubmit}
         />

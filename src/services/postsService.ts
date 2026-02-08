@@ -61,6 +61,7 @@ export async function getPosts(
       title: data.title,
       description: data.description,
       images: data.images,
+      location: data.location,
       authorId: data.authorId,
       authorName: data.authorName,
       createdAt: data.createdAt?.toDate ? data.createdAt.toDate() : new Date(),

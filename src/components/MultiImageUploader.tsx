@@ -2,7 +2,7 @@ import { useCallback } from "react";
 import { useDropzone } from "react-dropzone";
 import Image from "next/image";
 import { Badge } from "./ui/badge";
-import { XIcon } from "lucide-react";
+import { XIcon, Upload } from "lucide-react";
 import { PostImages } from "@/schemas/PostSchema";
 
 
@@ -39,9 +39,10 @@ export default function MultiImageUploader({ onImagesChange, images }: MultiImag
     <div>
       <div
         {...getRootProps()}
-        className="border-dashed border-2 p-6 text-center cursor-pointer rounded-lg"
+        className="border-dashed border-2 p-6 text-center cursor-pointer rounded-lg hover:border-primary hover:bg-accent transition-all"
       >
         <input {...getInputProps()} />
+        <Upload className="w-10 h-10 mx-auto mb-2 text-muted-foreground" />
         {isDragActive ? (
           <p>Drop the images here ...</p>
         ) : (

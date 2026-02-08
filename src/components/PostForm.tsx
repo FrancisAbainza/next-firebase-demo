@@ -34,6 +34,7 @@ export default function PostForm({
       title: '',
       description: '',
       images: [],
+      location: { coordinates: { lat: 14.306943, lng: 121.047623 }, address: '824X+R4Q, Carmona, Cavite, Philippines' },
       ...initialData,
     },
   });
@@ -79,7 +80,7 @@ export default function PostForm({
                 <FormLabel>Description</FormLabel>
                 <FormControl>
                   <textarea
-                    className="flex min-h-[120px] w-full rounded-md border border-input bg-transparent px-3 py-2 text-sm shadow-sm placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring disabled:cursor-not-allowed disabled:opacity-50"
+                    className="flex min-h-30 w-full rounded-md border border-input bg-transparent px-3 py-2 text-sm shadow-sm placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring disabled:cursor-not-allowed disabled:opacity-50"
                     placeholder="Provide detailed information about the post"
                     maxLength={500}
                     {...field}
