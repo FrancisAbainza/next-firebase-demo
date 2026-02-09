@@ -2,22 +2,13 @@ import { Post } from "@/schemas/PostSchema";
 import { Calendar, User } from "lucide-react";
 import Image from "next/image";
 import PostMenu from "./PostMenu";
+import { formatDate } from "@/lib/date";
 
 interface PostCardProps {
   post: Post;
 }
 
 export default function PostCard({ post }: PostCardProps) {
-  const formatDate = (date: Date) => {
-    return new Intl.DateTimeFormat('en-US', {
-      month: 'short',
-      day: 'numeric',
-      year: 'numeric',
-      hour: '2-digit',
-      minute: '2-digit',
-    }).format(date);
-  };
-
   return (
     <article className="group rounded-xl border border-zinc-200 bg-white shadow-sm transition-all hover:shadow-md dark:border-zinc-800 dark:bg-zinc-900">
       {/* Images */}
