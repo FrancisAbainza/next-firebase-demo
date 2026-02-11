@@ -33,7 +33,7 @@ function MapContent({ location, onMarkerDragEnd }: MapContentProps) {
       return;
     }
 
-    map.panTo(location.coordinates);
+    map.panTo({ lat: location.coordinates.latitude, lng: location.coordinates.longitude });
   }, [map, location?.coordinates]);
 
   if (!location) {
@@ -42,7 +42,7 @@ function MapContent({ location, onMarkerDragEnd }: MapContentProps) {
 
   return (
     <AdvancedMarker
-      position={location.coordinates}
+      position={{ lat: location.coordinates.latitude, lng: location.coordinates.longitude }}
       draggable={true}
       onDragEnd={onMarkerDragEnd}
     >
@@ -67,7 +67,7 @@ export default function LocationPicker({
         process.env.NEXT_PUBLIC_GOOGLE_MAPS_API_KEY as string
       );
 
-      onLocationChange?.({ coordinates: { lat: latitude, lng: longitude }, address });
+      onLocationChange?.({ coordinates: { latitude, longitude }, address });
     } catch (error) {
       console.error('Error getting current location:', error);
       alert(error instanceof Error ? error.message : 'Failed to get current location');
@@ -85,7 +85,7 @@ export default function LocationPicker({
         process.env.NEXT_PUBLIC_GOOGLE_MAPS_API_KEY as string
       );
 
-      onLocationChange?.({ coordinates: ev.detail.latLng, address });
+      onLocationChange?.({ coordinates: { latitude: ev.detail.latLng.lat, longitude: ev.detail.latLng.lng }, address });
     }
     setIsLoadingLocation(false);
   };
@@ -99,7 +99,7 @@ export default function LocationPicker({
         process.env.NEXT_PUBLIC_GOOGLE_MAPS_API_KEY as string
       );
 
-      onLocationChange?.({ coordinates: { lat: ev.latLng.lat(), lng: ev.latLng.lng() }, address: address });
+      onLocationChange?.({ coordinates: { latitude: ev.latLng.lat(), longitude: ev.latLng.lng() }, address: address });
     }
     setIsLoadingLocation(false);
   };
@@ -115,7 +115,7 @@ export default function LocationPicker({
           )}
           <Map
             defaultZoom={15}
-            defaultCenter={location?.coordinates || { lat: 37.7749, lng: -122.4194 }} // Default to San Francisco
+            defaultCenter={location?.coordinates ? { lat: location.coordinates.latitude, lng: location.coordinates.longitude } : { lat: 37.7749, lng: -122.4194 }} // Default to San Francisco
             mapId={process.env.NEXT_PUBLIC_GOOGLE_MAPS_MAP_ID}
             onClick={handleMapClick}
             gestureHandling={'greedy'}
@@ -142,8 +142,8 @@ export default function LocationPicker({
             </h3>
             <div className="space-y-1 text-sm text-zinc-600 dark:text-zinc-400">
               <p>Address: <span className="font-semibold text-zinc-900 dark:text-zinc-50">{location.address || 'N/A'}</span></p>
-              <p>Latitude: <span className="font-semibold text-zinc-900 dark:text-zinc-50">{location.coordinates.lat.toFixed(6)}</span></p>
-              <p>Longitude: <span className="font-semibold text-zinc-900 dark:text-zinc-50">{location.coordinates.lng.toFixed(6)}</span></p>
+              <p>Latitude: <span className="font-semibold text-zinc-900 dark:text-zinc-50">{location.coordinates.latitude.toFixed(6)}</span></p>
+              <p>Longitude: <span className="font-semibold text-zinc-900 dark:text-zinc-50">{location.coordinates.longitude.toFixed(6)}</span></p>
             </div>
           </div>
         )}

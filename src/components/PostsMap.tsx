@@ -22,8 +22,8 @@ function HeatmapLayer({ posts, enabled }: { posts?: Post[]; enabled: boolean }) 
 
     const heatmapData = posts.map(post =>
       new google.maps.LatLng(
-        post.location.coordinates.lat,
-        post.location.coordinates.lng
+        post.location.coordinates.latitude,
+        post.location.coordinates.longitude
       )
     );
 
@@ -74,7 +74,7 @@ export default function PostsMap({ posts }: { posts?: Post[] }) {
           {!showHeatmap && posts?.map((post) => (
             <AdvancedMarker
               key={post.id}
-              position={post.location.coordinates}
+              position={{ lat: post.location.coordinates.latitude, lng: post.location.coordinates.longitude }}
               onClick={() => setSelectedPost(post)}
             >
               <Pin />
@@ -83,7 +83,7 @@ export default function PostsMap({ posts }: { posts?: Post[] }) {
 
           {selectedPost && (
             <InfoWindow
-              position={selectedPost.location.coordinates}
+              position={{ lat: selectedPost.location.coordinates.latitude, lng: selectedPost.location.coordinates.longitude }}
               onCloseClick={() => setSelectedPost(null)}
               headerDisabled={true}
               maxWidth={320}

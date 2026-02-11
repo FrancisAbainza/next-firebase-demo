@@ -1,10 +1,10 @@
 export async function coordinatesToAddress(
-  lat: number,
-  lng: number,
+  latitude: number,
+  longitude: number,
   apiKey: string
 ): Promise<string> {
   try {
-    const url = `https://maps.googleapis.com/maps/api/geocode/json?latlng=${lat},${lng}&key=${apiKey}`;
+    const url = `https://maps.googleapis.com/maps/api/geocode/json?latlng=${latitude},${longitude}&key=${apiKey}`;
     const response = await fetch(url);
 
     if (!response.ok) {

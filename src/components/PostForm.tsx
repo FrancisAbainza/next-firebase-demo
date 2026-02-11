@@ -34,7 +34,7 @@ export default function PostForm({
       title: '',
       description: '',
       images: [],
-      location: { coordinates: { lat: 14.306943, lng: 121.047623 }, address: '824X+R4Q, Carmona, Cavite, Philippines' },
+      location: { coordinates: { latitude: 14.306943, longitude: 121.047623 }, address: '824X+R4Q, Carmona, Cavite, Philippines' },
       ...initialData,
     },
   });
@@ -99,7 +99,7 @@ export default function PostForm({
                 <FormLabel>Images</FormLabel>
                 <FormControl>
                   <MultiImageUploader
-                    images={field.value || []}
+                    images={field.value}
                     onImagesChange={field.onChange}
                   />
                 </FormControl>
