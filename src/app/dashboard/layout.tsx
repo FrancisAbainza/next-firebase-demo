@@ -1,6 +1,13 @@
-import { Map } from "lucide-react";
+import { Map, MapPinned, Menu, MessageSquare } from "lucide-react";
 import CreateButton from "./components/CreateButton";
 import { Button } from "@/components/ui/button";
+import {
+  Sheet,
+  SheetContent,
+  SheetHeader,
+  SheetTitle,
+  SheetTrigger,
+} from "@/components/ui/sheet";
 import LogoutButton from "./components/LogoutButton";
 import Link from "next/link";
 
@@ -19,12 +26,49 @@ export default function DashboardLayout({
           </Link>
           <div className="flex items-center gap-3">
             <CreateButton />
-            <Link href="/dashboard/map">
-              <Button variant="outline">
-                <Map className="h-4 w-4" />
-                View Map
-              </Button>
-            </Link>
+            <Sheet>
+              <SheetTrigger asChild>
+                <Button variant="outline" size="icon" aria-label="Open menu">
+                  <Menu className="h-5 w-5" />
+                </Button>
+              </SheetTrigger>
+              <SheetContent side="right" className="w-72">
+                <SheetHeader className="mb-6">
+                  <SheetTitle className="text-lg font-semibold text-zinc-900 dark:text-zinc-50">
+                    Navigation
+                  </SheetTitle>
+                </SheetHeader>
+                <nav className="flex flex-col gap-2">
+                  <Link href="/dashboard/map">
+                    <Button
+                      variant="ghost"
+                      className="w-full justify-start gap-3 text-zinc-700 hover:text-zinc-900 dark:text-zinc-300 dark:hover:text-zinc-50"
+                    >
+                      <Map className="h-5 w-5 shrink-0" />
+                      <span>Posts Map</span>
+                    </Button>
+                  </Link>
+                  <Link href="/dashboard/chat">
+                    <Button
+                      variant="ghost"
+                      className="w-full justify-start gap-3 text-zinc-700 hover:text-zinc-900 dark:text-zinc-300 dark:hover:text-zinc-50"
+                    >
+                      <MessageSquare className="h-5 w-5 shrink-0" />
+                      <span>Global Chat</span>
+                    </Button>
+                  </Link>
+                  <Link href="/dashboard/gps">
+                    <Button
+                      variant="ghost"
+                      className="w-full justify-start gap-3 text-zinc-700 hover:text-zinc-900 dark:text-zinc-300 dark:hover:text-zinc-50"
+                    >
+                      <MapPinned className="h-5 w-5 shrink-0" />
+                      <span>Users GPS</span>
+                    </Button>
+                  </Link>
+                </nav>
+              </SheetContent>
+            </Sheet>
             <LogoutButton />
           </div>
         </div>
