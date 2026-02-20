@@ -1,5 +1,6 @@
 import { Map, MapPinned, Menu, MessageSquare } from "lucide-react";
 import CreateButton from "./components/CreateButton";
+import LocationPublisher from "./components/LocationPublisher";
 import { Button } from "@/components/ui/button";
 import {
   Sheet,
@@ -73,6 +74,7 @@ export default function DashboardLayout({
           </div>
         </div>
       </header>
+      <LocationPublisher />
       <main className="mx-auto max-w-7xl px-6 py-12 space-y-8">
         {children}
       </main>
