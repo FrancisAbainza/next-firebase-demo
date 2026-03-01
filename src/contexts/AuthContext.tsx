@@ -21,12 +21,12 @@ export default function AuthProvider({ children }: { children: React.ReactNode }
 
   /*
   If the use logs in: 
-  1. Set the user in state
-  2. Save the session cookie via the API route
+  1. Save the session cookie via server actions 
+  2. Set the user in state
   3. Refresh the router to run the middleware for redirection
 
   If the user logs out:
-  1. Delete the session cookie via the API route
+  1. Delete the session cookie via server actions
   2. Then set the user in state to null
   3. Refresh the router to run the middleware for redirection
   */
@@ -38,13 +38,13 @@ export default function AuthProvider({ children }: { children: React.ReactNode }
         // Create a session on the server
         try {
           await loginAction(token);
+          setUser(user); // Set user only after session is created
         } catch (error) {
           console.error('Error creating session:', error);
           // If session creation fails, sign out to keep frontend/backend in sync
           await signOut(auth);
         }
 
-        setUser(user); // Set user only after session is created
         router.refresh(); // After session is created, refresh the router to run the middleware for redirection
       } else {
         // Destroy the session on the server FIRST before setting user to null
@@ -78,7 +78,7 @@ export default function AuthProvider({ children }: { children: React.ReactNode }
 
   const logout = async () => {
     await signOut(auth);
-    // The onIdTokenChanged listener handles the /api/logout fetch 
+    // The onIdTokenChanged listener handles the logout action.
     // and setting user to null automatically.
   };
 

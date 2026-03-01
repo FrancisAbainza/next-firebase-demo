@@ -1,6 +1,6 @@
 import { User } from "lucide-react";
 import PostCard from "./components/PostCard";
-import { getPosts } from "@/services/postsService";
+import { getPosts } from "@/services/PostsService";
 import { Post } from "@/schemas/PostSchema";
 
 export default async function DashboardPage() {

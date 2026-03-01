@@ -9,8 +9,8 @@ import {
   DropdownMenuContent,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
-import { deleteImagesByPath, uploadMultiplePostImages } from "@/services/storageService";
-import { deletePost, updatePost } from "@/services/postsService";
+import { deleteImagesByPath, uploadMultiplePostImages } from "@/services/StorageService";
+import { deletePost, updatePost } from "@/services/PostsService";
 import { useRouter } from "next/navigation";
 import DeleteMenuItem from "./DeleteMenuItem";
 import EditPostMenuItem from "./EditPostMenuItem";

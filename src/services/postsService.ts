@@ -76,7 +76,7 @@ export async function updatePost(
   postId: string,
   postData: PostFormData,
 ) {
-  const docRef = adminDb.collection('posts').doc(postId);
+  const docRef = adminDb.collection(POSTS_COLLECTION).doc(postId);
 
   await docRef.update({
     ...postData,
@@ -84,6 +84,6 @@ export async function updatePost(
 }
 
 export async function deletePost(postId: string) {
-  const docRef = adminDb.collection('posts').doc(postId);
+  const docRef = adminDb.collection(POSTS_COLLECTION).doc(postId);
   await docRef.delete();
 }

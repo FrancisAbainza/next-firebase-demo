@@ -13,8 +13,8 @@ import {
 } from "@/components/ui/dialog";
 import { useAuth } from "@/contexts/AuthContext";
 import { PostFormData } from "@/schemas/PostSchema";
-import { createPost, updatePostImages } from "@/services/postsService";
-import { uploadMultiplePostImages } from "@/services/storageService";
+import { createPost, updatePostImages } from "@/services/PostsService";
+import { uploadMultiplePostImages } from "@/services/StorageService";
 import { Plus } from "lucide-react";
 import { useRouter } from "next/navigation";
 import { useRef } from "react";
