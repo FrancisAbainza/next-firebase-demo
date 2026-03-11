@@ -20,7 +20,7 @@ export default function AuthProvider({ children }: { children: React.ReactNode }
   const router = useRouter();
 
   /*
-  If the use logs in: 
+  If the user logs in: 
   1. Save the session cookie via server actions 
   2. Set the user in state
   3. Refresh the router to run the middleware for redirection
@@ -33,32 +33,26 @@ export default function AuthProvider({ children }: { children: React.ReactNode }
   useEffect(() => {
     const unsubscribe = onIdTokenChanged(auth, async (user) => {
       if (user) {
-        const token = await user.getIdToken();
-
-        // Create a session on the server
         try {
-          await loginAction(token);
-          setUser(user); // Set user only after session is created
+          const token = await user.getIdToken();
+          await loginAction(token); // Create a session on the server
+          setUser(user);
         } catch (error) {
-          console.error('Error creating session:', error);
-          // If session creation fails, sign out to keep frontend/backend in sync
+          console.error('Error during login flow:', error);
+          // Sign out to keep frontend/backend in sync
           await signOut(auth);
         }
-
-        router.refresh(); // After session is created, refresh the router to run the middleware for redirection
       } else {
-        // Destroy the session on the server FIRST before setting user to null
         try {
-          await logoutAction();
+          await logoutAction(); // Destroy the session on the server
+          setUser(null);
         } catch (error) {
           console.error('Error destroying session - forcing reload:', error);
           window.location.href = '/'; // Force reload to rerun useEffect and destroy session on the server
         }
-
-        // Only set user to null after confirming session was deleted
-        setUser(null);
-        router.refresh();
       }
+
+      router.refresh(); // After session is created or destroyed, refresh the router to run the middleware for redirection
     });
 
     return () => unsubscribe();
